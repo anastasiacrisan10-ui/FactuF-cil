@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FactuFácil</title>
+
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* LIGHT MODE */
+    :root {
+      --bg: #F7F9FC;
+      --text: #1F2937;
+      --card-bg: #FFFFFF;
+      --border: #E6EAF0;
+      --muted: #6B7280;
+
+      --metric1-bg: #e9f6ec;
+      --metric1-text: #0f6c69;
+
+      --metric2-bg: #fee8d9;
+      --metric2-text: #b86313;
+
+      --metric3-bg: #e2f1fd;
+      --metric3-text: #0958b2;
+
+      --metric4-bg: #e9e4fb;
+      --metric4-text: #314057;
+    }
+
+    /* DARK MODE */
+    body.dark {
+      --bg: #0F172A;
+      --text: #F1F5F9;
+      --card-bg: #1E293B;
+      --border: #334155;
+      --muted: #94A3B8;
+
+      --metric1-bg: #064E3B;
+      --metric1-text: #6EE7B7;
+
+      --metric2-bg: #7C2D12;
+      --metric2-text: #FDBA74;
+
+      --metric3-bg: #1E3A8A;
+      --metric3-text: #93C5FD;
+
+      --metric4-bg: #4C1D95;
+      --metric4-text: #C4B5FD;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    /* TOPBAR */
+    .topbar {
+      height: 64px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 24px; }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .logo-img {
+      height: 28px;
+      width: auto;
+    }
+
+    .topnav { display: flex; gap: 20px; }
+    .topnav a {
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .topnav a:hover,
+    .topnav a.active {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 20px; }
+    .icon-btn { width: 20px; height: 20px; color: var(--muted); cursor: pointer; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--border); }
+
+    .dark-toggle {
+      font-size: 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* CONTAINER */
+    .container {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* METRICS GRID */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    /* METRIC CARD */
+    .metric-card {
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 32px auto;
+      gap: 12px;
+      align-items: center;
+      height: 100px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+
+    .metric-icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .metric-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .metric-value { font-size: 24px; font-weight: 600; margin-bottom: 2px; }
+    .metric-sub { font-size: 12px; }
+
+    /* TABLE CARD */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead { background: var(--border); }
+
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    tbody tr:hover { background: var(--border); }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-block;
+    }
+
+    .badge-platit { background: #84e3bd; color: #123d2c; }
+    .badge-asteptare { background: #d5dc75; color: #75750c; }
+    .badge-restant { background: #d58484; color: #b02b2b; }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">
+        <img src="logo.png.jpeg" alt="Logo" class="logo-img">
+        <span>FactuFácil</span>
+      </div>
+
+      <nav class="topnav">
+        <a href="./index.html" class="active">Dashboard</a>
+        <a href="./facturas.html">Facturas</a>
+        <a href="./clientes.html">Clientes</a>
+        <a href="./gastos.html">Gastos</a>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <i data-feather="search" class="icon-btn"></i>
+      <i data-feather="bell" class="icon-btn"></i>
+
+      <!-- DARK MODE BUTTON -->
+      <div class="dark-toggle" onclick="toggleDarkMode()">🌙</div>
+
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="container">
+
+    <!-- METRICS -->
+    <div class="metrics-grid">
+
+      <div class="metric-card" style="background:var(--metric1-bg);">
+        <div class="metric-icon-box" style="background:var(--metric1-bg);">
+          <i data-feather="bar-chart-2" style="color:var(--metric1-text);"></i>
+        </div>
+        <div>
+          <div class="metric-title" style="color:var(--metric1-text);">Ingresos mensuales</div>
+          <div class="metric-value" style="color:var(--metric1-text);">0 €</div>
+          <div class="metric-sub" style="color:var(--metric1-text);">El mes pasado: 7.200 €</div>
+        </div>
+      </div>
+
+      <div class="metric-card" style="background:var(--metric2-bg);">
+        <div class="metric-icon-box" style="background:var(--metric2-bg);">
+          <i data-feather="file-text" style="color:var(--metric2-text);"></i>
+        </div>
+        <div>
+          <div class="metric-title" style="color:var(--metric2-text);">Facturas emitidas</div>
+          <div class="metric-value" style="color:var(--metric2-text);">0</div>
+          <div class="metric-sub" style="color:var(--metric2-text);">0</div>
+        </div>
+      </div>
+
+      <div class="metric-card" style="background:var(--metric3-bg);">
+        <div class="metric-icon-box" style="background:var(--metric3-bg);">
+          <i data-feather="clock" style="color:var(--metric3-text);"></i>
+        </div>
+        <div>
+          <div class="metric-title" style="color:var(--metric3-text);">Facturas pendientes</div>
+          <div class="metric-value" style="color:var(--metric3-text);">6</div>
+          <div class="metric-sub" style="color:var(--metric3-text);">Total: 0 €</div>
+        </div>
+      </div>
+
+      <div class="metric-card" style="background:var(--metric4-bg);">
+        <div class="metric-icon-box" style="background:var(--metric4-bg);">
+          <i data-feather="trending-down" style="color:var(--metric4-text);"></i>
+        </div>
+        <div>
+          <div class="metric-title" style="color:var(--metric4-text);">Gastos mensuales</div>
+          <div class="metric-value" style="color:var(--metric4-text);">0 €</div>
+          <div class="metric-sub" style="color:var(--metric4-text);">El mes pasado: 0 €</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="card">
+      <div class="section-title">Facturas recientes</div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Estado de pago</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Studio Creativ</td>
+            <td>12/03/2026</td>
+            <td><span class="badge badge-platit">Pagado</span></td>
+            <td>0 €</td>
+          </tr>
+
+          <tr>
+            <td>Alfa Consulting</td>
+            <td>10/03/2026</td>
+            <td><span class="badge badge-asteptare">En espera</span></td>
+            <td>0 €</td>
+          </tr>
+
+          <tr>
+            <td>Beta Media</td>
+            <td>01/03/2026</td>
+            <td><span class="badge badge-restant">Restaurar</span></td>
+            <td>0 €</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script>
+    feather.replace();
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+<script>
+  // Aplică tema salvată la încărcarea paginii
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+
+  function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+
+    // Salvează tema în localStorage
+    if (document.body.classList.contains("dark")) {
+      localStorage.setItem("theme", "dark");
+    } else {
+      localStorage.setItem("theme", "light");
+    }
+  }
+</script>
+
+</body>
+</html>
